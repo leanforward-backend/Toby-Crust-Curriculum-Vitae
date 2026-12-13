@@ -12,9 +12,9 @@
 Print-ready PDFs are in `profiles/pdf/`. To rebuild them after editing:
 
 ```bash
-for f in index profiles/*-engineer; do
-  out="profiles/pdf/$(basename "$f").pdf"; [ "$f" = index ] && out=profiles/pdf/general.pdf
-  chromium --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$out" "file://$PWD/$f.html"
+for f in index.html profiles/*-engineer.html; do
+  out="profiles/pdf/$(basename "$f" .html).pdf"; [ "$f" = index.html ] && out=profiles/pdf/general.pdf
+  chromium --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$out" "file://$PWD/$f"
 done
 ```
 
